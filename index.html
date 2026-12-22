@@ -1,0 +1,94 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Peachy Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#643652;background:linear-gradient(#fff6 1px,transparent 1px),linear-gradient(90deg,#fff6 1px,transparent 1px),linear-gradient(#ffdce9,#f5e5ff);background-size:24px 24px,24px 24px,cover;min-height:100vh;font:16px system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:5vh 22px}header,nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:22px}b,nav,button,small{font:bold 16px monospace}header b{font-size:clamp(19px,4vw,30px);letter-spacing:-1px;text-shadow:2px 2px white}em{color:#de527f;font-style:normal}article,button,input,textarea{border:2px solid #75415f;border-radius:5px;color:inherit}article{background:#fff9fb;box-shadow:5px 5px #af719975,inset 0 0 0 3px white;overflow:hidden}nav{padding:8px 13px;background:#ffb6cd;border-bottom:2px solid #75415f;box-shadow:inset 2px 2px #ffebf4}nav span{letter-spacing:3px}div.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:22px}aside,.left{display:flex;flex-direction:column;gap:22px}.pad{padding:21px}button{cursor:pointer;padding:8px 13px;background:#fff0f6;box-shadow:inset 2px 2px white,2px 2px #945471}button:hover{background:#ffd3e5}button:active{transform:translate(2px,2px);box-shadow:none}.on,#start{background:#ff99bb}#start{min-width:140px;font-size:19px}.timer{text-align:center;background:linear-gradient(#eee0ff,#ffe1ec 65%,#fff9fb);position:relative;padding:26px 0}canvas{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;pointer-events:none}.timer>*:not(canvas){position:relative}.timer section{justify-content:center}#digits{display:block;width:72%;margin:37px auto 30px;filter:drop-shadow(3px 5px white)}#status{display:block;margin-top:20px;font-size:14px}input,textarea{width:100%;font:inherit;padding:10px;background:#fff;border-color:#dbadc2}#goal{font:bold 25px system-ui;border:0;background:transparent;padding:6px 0}#step{margin-top:6px}small{font-size:13px;color:#925675}.note{flex:1;display:flex;flex-direction:column}.note nav{background:#d9c6ff}textarea{flex:1;min-height:210px;resize:vertical;border:none;padding:0 18px;line-height:32px;background:repeating-linear-gradient(#fffdf5 0 31px,#f0cedd 31px 32px)}footer{padding:10px 16px;background:#fffdf5}p{margin:0 0 14px;font-weight:600}#count{font-size:23px}#date{font-size:14px}#week{font-size:13px}button:focus-visible,input:focus,textarea:focus{outline:3px solid #ae71bb} @media(max-width:720px){div.grid{display:block}aside{margin-top:20px}main{padding:20px 14px}.timer button{font-size:14px;padding:8px}#date{font-size:12px}.pad{padding:15px}#goal{font-size:21px}}
+
+.note{flex:none}textarea{min-height:96px;height:96px}.timer section{gap:6px}.timer button{padding:9px 10px}#tasks{display:grid;gap:6px;margin:8px 0}label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:#b84d80}label:has(:checked){color:#946d86;text-decoration:line-through}#pick{width:100%;margin:6px 0 14px}#step{font-size:15px;line-height:1.5;background:#fff5fb;overflow-wrap:anywhere;min-height:48px;padding:10px;border:1px solid #ecbad2}#goal{font-size:clamp(17px,3.6vw,23px)}#jump{font-size:13px;padding:5px 8px}#progress{display:block;margin-top:8px} @media(max-width:530px){.timer button{font-size:12px;padding:8px 5px}.timer section{gap:5px}.pad{padding:12px}#digits{width:78%}}
+
+body,button,small,#goal,input,textarea{font-family:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em}
+nav,header b{font-family:"Galmuri11","Lucida Console","Courier New","Malgun Gothic",monospace;letter-spacing:.02em}header b{letter-spacing:-.06em}
+#week{font-size:15px;color:#723352}#goal{font-size:clamp(17px,3vw,22px);margin-top:8px}
+#course{color:#954464;font: bold 14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:bold;background:#ffedf5;padding:10px;border:1px dashed #bd7198;border-radius:4px;margin-top:14px;font-size:14px}
+#progress{display:inline;margin-left:10px}.row,form{display:flex;gap:8px;align-items:center}.row input,form input{min-width:0;font-size:14px;padding:8px}.row button,form button{flex:none;padding:6px 8px;font-size:14px}
+.heart,.row .heart{background:none;border:none;box-shadow:none;padding:3px;line-height:0}.heart svg{width:28px;height:26px;filter:drop-shadow(1px 2px #e4aec8)}.heart:hover{transform:scale(1.12)}.heart[aria-pressed=true]+input{text-decoration:line-through;color:#946d86}
+#step{min-height:84px;height:84px;line-height:1.6;font-size:16px;font-weight:600;margin-bottom:10px}#pick{font-size:14px;margin:0;width:auto}#done{display:flex;align-items:center;gap:5px;font-size:14px}button:disabled{opacity:.5;cursor:default}#hint{display:block;margin-top:14px}#tasks{gap:10px;margin:14px 0}form button{background:#ffbad2}#goal:hover{background:#ffedf4}details[open] summary{background:#f2e8ff}
+@media(max-width:720px){.grid{display:flex!important;flex-direction:column}.left,aside{display:contents!important}.left article:first-child{order:-3}.left article:last-child{order:-2}aside article:first-child{order:-1}#week{font-size:13px}}
+</style>
+<main><header><b><em>♥</em> Peachy Desk</b><small id=date></small></header><div class=grid><div class=left>
+<article><nav>♡ focus.exe <span>✧ ✧ ✧</span></nav><div class=timer><canvas width=180 height=102></canvas><section><button data-m=25>집중 25</button><button data-m=50>집중 50</button><button data-m=5>휴식 5</button><button data-m=15>휴식 15</button></section><svg id=digits viewBox="0 0 26 7" shape-rendering="crispEdges" role=img></svg><section><button id=start></button><button id=reset aria-label="타이머 초기화">↻ 리셋</button></section><small id=status aria-live=polite></small></div></article>
+<article><nav>★ 이번 주 목표 <button id=jump>이번 주로</button></nav><div class=pad><section><button id=prev aria-label="이전 주">‹</button><small id=week></small><button id=next aria-label="다음 주">›</button></section><input id=goal aria-label="주간 목표" placeholder="이번 주 목표 하나"><a id=course target=_blank rel=noopener></a><details id=list><summary>이번 주 할 일 <small id=progress></small></summary><div id=tasks></div><form id=add><input id=newTask required placeholder="할 일 하나 더 적기" aria-label="새 할 일"><button>+ 추가</button></form></details></div></article></div>
+<aside><article><nav>♥ 지금은 이거 하나만 <span>✧</span></nav><div class=pad><textarea id=step aria-label="지금 할 일 수정"></textarea><section><button class=heart id=done></button><button id=pick>다른 거 할래 ↻</button></section><small id=hint>글을 눌러 고치고, 끝나면 하트를 눌러줘.</small></div></article><article><nav>♡ today.txt <span>✧</span></nav><div class=pad><p>오늘의 지원 · 1~2곳</p><section><button id=minus aria-label="지원 수 줄이기">−</button><b id=count></b><button id=plus aria-label="지원 수 늘리기">+</button></section></div></article>
+<article class=note><nav>✎ quick notes <span>♡</span></nav><textarea id=memo aria-label="빠른 메모" placeholder="생각난 걸 바로 적어두자..."></textarea><footer><small id=save>이 브라우저에 자동 저장</small><small>✿</small></footer></article></aside></div></main>
+<script>
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d')
+function sprite(x,y,rows,pal){rows.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{if(pal[v]){ctx.fillStyle=pal[v];ctx.fillRect(x+i,y+j,1,1)}}))}
+for(let [x,y] of [[5,11],[162,6],[12,60],[156,66],[38,88],[142,26],[31,25],[137,90]])sprite(x,y,'..w../..w../wwwww/..w../..w..',{w:'#fff'})
+for(let [x,y] of [[14,26],[163,47],[29,71],[147,14]])sprite(x,y,'.pp.pp./pwwpppp/pwppppp/.ppppp./..ppp../...p...',{p:'#ef8ab2',w:'white'})
+for(let [x,y] of [[-5,80],[148,87],[-14,44],[167,20]]){for(let [a,b,w] of [[9,0,12],[6,3,18],[3,6,29],[0,9,35],[0,12,38]]){ctx.fillStyle='#ffffffbc';ctx.fillRect(x+a,y+b,w,3)}}
+sprite(149,74,'..kk.......kk../..kpk.....kpk../..kppkkkkkppk../.kwwwwwwwwwwwk./.kwwwwwwwwwwwk./kwwwkwwwwwkwwwk/kwwwkwwwwwkwwwk/kwppwwwkwwwppwk/.kwwwwkwkwwwwk./..kkkkkkkkkkk..',{k:'#814867',p:'#ff9ebb',w:'white'})
+let data={};try{data=JSON.parse(localStorage.peach||'{}')}catch{$('save').textContent='저장 불가'}
+function save(){try{localStorage.peach=JSON.stringify(data)}catch{$('save').textContent='저장 불가 · 메모를 복사해 주세요'}}
+let day='',w,base=Date.UTC(2026,11,21),span=604800000
+function daily(){let d=new Date(),key=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());if(day===key)return;day=key;$('date').textContent=d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});w=Math.floor((day-base)/span);week();count(0)}
+function count(n){let k='c'+day;data[k]=Math.max(0,(data[k]||0)+n);$('count').textContent=data[k]+'곳';save()}
+$('minus').onclick=()=>count(-1);$('plus').onclick=()=>count(1)
+
+
+const plans=[
+['리눅스 기본기 익히기','Linux Mastery 강의 이어서 듣기','Lubuntu 켜서 배운 명령어 직접 써보기'],
+['아보카도 면접용 프로젝트 복습하기','AWS · 아키텍처 보면서 기술 질문 준비하고 코드로 개선할 부분 찾아보기','VMware · Cloud Implementation Demo PPT 정리해서 GitHub에 올리기','Python HTTP Server · 내 코드 다시 보고 로그 기능 추가해 보기','Linux & Wireshark · 컴퓨터에서 예전 실습 자료 찾아서 내가 뭘 했는지 정리하기','Betterpedia · 내가 짠 코드 위주로 보고 테스트랑 Azure Pipelines 설명해 보기'],
+['Behavioural Interview 준비하기','Betterpedia에서 팀원이랑 문제 해결한 얘기 정리하기','Community Energy Map에서 클라이언트랑 일한 경험 정리하기','영어로 자기소개랑 지원 동기 말해보기','프로젝트별로 내가 한 일 1분씩 설명해 보기'],
+['리눅스 실습이랑 기술 면접 준비하기','Complete Linux Troubleshooting Course 이어서 듣기','로그를 보고 오류 원인 직접 찾아보기','리눅스 기초 문제 풀어보기','AWS랑 네트워크 질문에 영어로 답해보기'],
+['남은 프로젝트 복습하고 개선하기','Betterpedia · 내 코드 더 보고 UI 다듬어서 배포해 보기','ApplyGrid · 간단히 복습하고 질문 준비한 뒤 백엔드 더 개발하기','Community Energy Map · DB 설계랑 데이터 정리한 과정 설명해 보기','IoTBay · User Access Logs 코드 중심으로 보고 질문 대비하기','Workmate · 내가 맡은 부분 정리하기']]
+const courses={0:['Linux Mastery: Master the Linux Command Line in 11.5 Hours','linux-mastery/learn/lecture/8526918#overview'],3:['Complete Linux Troubleshooting Course','linux-troubleshooting-course/']}
+let a,i
+function heart(on){return '<svg viewBox="0 0 15 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#873e65" d="M2 0h4v1h1v1h1V1h1V0h4v1h1v1h1v5h-2v2h-2v2H9v2H6v-2H4V9H2V7H0V2h1V1h1z"/><path fill="'+(on?'#ff578c':'#ffe5ef')+'" d="M2 1h4v1h1v1h1V2h1V1h4v1h1v4h-2v2h-2v2H8v2H7v-2H5V8H3V6H1V2h1z"/><path fill="white" d="M2 3h1V2h2v1H3v2H2z"/></svg>'}
+function draw(){
+let left=a.filter(t=>!t.done)
+if(!a[i]||a[i].done)i=a.findIndex(t=>!t.done)
+data['index'+w]=i
+$('progress').textContent=(a.length-left.length)+' / '+a.length+' 완료'
+$('tasks').replaceChildren()
+a.forEach((t,j)=>{
+let row=document.createElement('div'),h=document.createElement('button'),v=document.createElement('input'),p=document.createElement('button'),x=document.createElement('button')
+row.className='row';h.className='heart';h.innerHTML=heart(t.done);h.setAttribute('aria-label',t.done?'완료 취소':'완료');h.setAttribute('aria-pressed',t.done)
+h.onclick=()=>{t.done=!t.done;draw()}
+v.value=t.text;v.setAttribute('aria-label','할 일 '+(j+1));v.oninput=()=>{t.text=v.value;if(i===j)$('step').value=v.value;save()};v.id='task'+j
+p.textContent=i===j?'지금':'선택';p.disabled=t.done||i===j;p.onclick=()=>{i=j;draw()}
+x.textContent='×';x.setAttribute('aria-label','할 일 삭제');x.onclick=()=>{if(confirm('이 할 일을 지울까?')){a.splice(j,1);if(j<i)i--;draw()}}
+row.append(h,v,p,x);$('tasks').append(row)
+})
+$('step').value=a[i]?.text??(a.length?'다 했어! 잠깐 쉬어가자 ♡':'이번 주 할 일을 추가해 줘.')
+$('step').disabled=i<0;$('pick').disabled=left.length<2
+$('done').innerHTML=heart(i<0&&a.length)+'<span>'+(i<0?'추가하기':'다 했어')+'</span>'
+$('hint').textContent=i<0?'이번 주 할 일을 펼쳐서 고칠 수 있어.':'글을 눌러 고치고, 끝나면 하트를 눌러줘.'
+save()
+}
+$('done').onclick=()=>{if(i<0){$('list').open=true;$('newTask').focus();return}a[i].done=true;draw()}
+$('step').oninput=()=>{a[i].text=$('step').value;$('task'+i).value=a[i].text;save()}
+$('pick').onclick=()=>{do{i=(i+1)%a.length}while(a[i].done);draw()}
+$('add').onsubmit=e=>{e.preventDefault();let v=$('newTask').value.trim();if(!v)return;a.push({text:v,done:false});$('newTask').value='';draw()}
+function week(){
+let fmt=j=>new Date(base+w*span+j*86400000).toISOString().slice(5,10).replace('-','.')
+$('week').textContent=(w>=0?(w+1)+'주차 · ':'')+fmt(0)+' – '+fmt(6)
+$('goal').value=data['g'+w]??plans[w]?.[0]??''
+$('course').hidden=!courses[w];if(courses[w]){$('course').textContent='Udemy ↗ '+courses[w][0];$('course').href='https://www.udemy.com/course/'+courses[w][1]}
+$('list').open=false;$('newTask').value=''
+a=data['items'+w]??=(plans[w]||[]).slice(1).map(text=>({text,done:false}));i=data['index'+w]??0;draw()
+}
+$('jump').onclick=()=>{w=Math.floor((day-base)/span);week()}
+$('prev').onclick=()=>{w--;week()};$('next').onclick=()=>{w++;week()}
+$('memo').value=data.memo||'';$('memo').oninput=()=>{data.memo=$('memo').value;save()}
+$('goal').oninput=()=>{data['g'+w]=$('goal').value;save()}
+daily()
+let t=data.timer??={m:25,left:1500,end:0},audio,last=''
+function reset(m){Object.assign(t,{m,left:m*60,end:0});save();tick()}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(+b.dataset.m!==t.m&&(!t.end||confirm("진행 중인 타이머를 초기화하고 바꿀까요?")))reset(+b.dataset.m)})
+$('reset').onclick=()=>reset(t.m)
+$('start').onclick=()=>{try{audio??=new AudioContext();audio.resume()}catch{}if(t.end){t.left=Math.max(0,Math.ceil((t.end-Date.now())/1000));t.end=0}else t.end=Date.now()+1000*(t.left||t.m*60);save();tick()}
+function tick(){daily();let n=t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left;if(!n&&t.end){t.end=t.left=0;if(t.m>=25)data['f'+day]=(data['f'+day]||0)+1;save();if(audio){let o=audio.createOscillator(),g=audio.createGain();o.connect(g).connect(audio.destination);g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+1);o.frequency.value=784;o.start();o.stop(audio.currentTime+1)}}
+let s=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),key=s+t.end+t.m+day;if(last===key)return;last=key;document.title=s+' · Peachy Desk';$('digits').setAttribute('aria-label',s)
+let html='',x=0;for(let c of s){let rows=c===':'?[0,0,3,0,3,0,0]:[[14,17,19,21,25,17,14],[4,12,4,4,4,4,14],[14,17,1,2,4,8,31],[30,1,1,14,1,1,30],[2,6,10,18,31,2,2],[31,16,16,30,1,1,30],[14,16,16,30,17,17,14],[31,1,2,4,8,8,8],[14,17,17,14,17,17,14],[14,17,17,15,1,1,14]][c];let width=c===':'?2:5;rows.forEach((r,j)=>{for(let i=0;i<width;i++)if(r>>i&1)html+='<rect x="'+(x+width-i-1)+'" y="'+j+'" width="1" height="1" fill="'+(width===2?'#ec77a0':'#693852')+'"/>'});x+=width+1}$('digits').innerHTML=html
+$('start').textContent=t.end?'Ⅱ 일시정지':n&&n<t.m*60?'▶ 이어하기':'▶ 시작';$('status').textContent=n?'오늘 집중  '+(data['f'+day]||0)+'회':t.m>=25?'집중 완료! 잠깐 쉬어가자 ♡':'휴식 끝! 집중을 선택해 줘';document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',+b.dataset.m===t.m))}
+tick();setInterval(tick,250)
+</script></html>
